@@ -55,7 +55,7 @@ The camera sees raised edges too far apart, so the height of the edges decides e
 ## Make a part that fits
 
 ```bash
-gridcaliper round handle.jpg --out DIR --export scad stl csv
+gridcaliper round handle.jpg --out DIR --export scad freecad stl csv
 ```
 
 `handle.scad` contains `part(clearance)`, the measured body with its thin end at z = 0. Subtract it:
@@ -68,9 +68,18 @@ difference() {
 }
 ```
 
+For FreeCAD, `handle.FCStd` is an editable document: the table `Dimensions` holds every diameter and the cell `clearance`, and the solid `Body` follows. If the command says that FreeCAD was not found, give the user `handle.FCMacro` to run once in FreeCAD. In a FreeCAD script, open the document, set the clearance, recompute, then cut `Body` from the part:
+
+```python
+doc = FreeCAD.openDocument("handle.FCStd")
+doc.Dimensions.set("clearance", "=0.3 mm")
+doc.recompute()
+hole = doc.Body.Shape
+```
+
 - The clearance must cover the error of the measurement and that of the printer.
 - Print a short test ring first, before any large part. Tell the user why.
-- The STL has no clearance unless you add `--clearance 0.3`.
+- The STL and the FreeCAD document have no clearance unless you add `--clearance 0.3`.
 
 ## From Python
 

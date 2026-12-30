@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gridcaliper"
-version = "0.1.0"
+version = "0.2.0"
 description = "Measure small objects from one phone photo taken on graph paper, height corrected."
 readme = "README.md"
 license = "Apache-2.0"
@@ -12,7 +12,7 @@ license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "Arnvalen" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.10", "pillow>=10.1"]
-keywords = ["measurement", "caliper", "graph paper", "photogrammetry", "3d printing", "pen plotter", "computer vision"]
+keywords = ["measurement", "caliper", "graph paper", "photogrammetry", "3d printing", "openscad", "freecad", "pen plotter", "computer vision"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Environment :: Console",

@@ -15,7 +15,7 @@ Les objets ronds (stylos, manches, tiges, boutons) sont traités à part. Leurs 
 | Ta situation | Commande |
 |---|---|
 | On t'envoie la photo d'une pièce que tu n'as pas en main | `view`, puis `caliper` |
-| Tu dessines un support ou une bague pour un objet conique, et un seul diamètre ne suffit pas | `round --export scad` |
+| Tu dessines un support ou une bague pour un objet conique, et un seul diamètre ne suffit pas | `round --export scad` ou `freecad` |
 | Tu veux des cotes depuis un script ou un assistant, avec une erreur annoncée | toutes, ou l'API Python |
 | Tu as un pied à coulisse et il te faut un diamètre | Prends le pied à coulisse : plus rapide et plus précis |
 | Il te faut une tolérance sous 0,1 mm | Pas cet outil |
@@ -35,7 +35,7 @@ pip install git+https://github.com/Arnvalen/gridcaliper
 ```bash
 gridcaliper view photo.jpg                                          # photo redressée et graduée en mm
 gridcaliper caliper photo.jpg 5.0,-8.6 14.2,1.2 --height 2          # distance entre deux bords
-gridcaliper round stylo.jpg --at 38 106 --export scad stl csv       # diamètre tout le long d'un objet rond
+gridcaliper round stylo.jpg --at 38 106 --export scad freecad stl csv # diamètre tout le long d'un objet rond
 ```
 
 - Pour `caliper`, lis deux points approximatifs sur la vue. L'outil trouve le bord net à côté de chacun. `--height` est la hauteur de ces bords au-dessus du papier.
@@ -52,6 +52,8 @@ difference() {
   part(clearance = 0.2);   // le stylo, plus gros de 0,2 mm
 }
 ```
+
+Dans FreeCAD : ouvre `stylo.FCStd`, un document modifiable. Son tableau contient tous les diamètres et le jeu, et le corps suit. Retire-le de ta pièce avec *Pièce > Booléen > Soustraction*. Si FreeCAD n'est pas trouvé sur ton ordinateur, exécute une fois `stylo.FCMacro` dans FreeCAD pour obtenir ce document.
 
 ## Avec un agent IA
 

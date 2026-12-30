@@ -1,10 +1,10 @@
 {
   "name": "gridcaliper",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Measure objects from a photo taken on graph paper: two-point caliper and diameter all along round objects, height corrected.",
   "author": { "name": "Arnvalen" },
   "homepage": "https://github.com/Arnvalen/gridcaliper",
   "repository": "https://github.com/Arnvalen/gridcaliper",
   "license": "Apache-2.0",
-  "keywords": ["measurement", "graph paper", "3d printing", "openscad"]
+  "keywords": ["measurement", "graph paper", "3d printing", "openscad", "freecad"]
 }

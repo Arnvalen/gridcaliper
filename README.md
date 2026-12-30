@@ -15,7 +15,7 @@ Round objects (pens, handles, rods, knobs) get special care. Their edges are abo
 | Your situation | Use |
 |---|---|
 | Someone sends you a photo of a part you do not have in your hands | `view`, then `caliper` |
-| You design a holder, a sleeve or a handle for a tapered object, and one diameter is not enough | `round --export scad` |
+| You design a holder, a sleeve or a handle for a tapered object, and one diameter is not enough | `round --export scad` or `freecad` |
 | You want dimensions from a script or an AI assistant, with a stated error | any command, or the Python API |
 | You have callipers and need one diameter | Use the callipers: faster and more accurate |
 | You need a tolerance under 0.1 mm | Not this tool |
@@ -53,7 +53,7 @@ gridcaliper caliper photo.jpg 5.0,-8.6 14.2,1.2 --height 2
 **3. Measure a round object all along.** The height is worked out for you.
 
 ```bash
-gridcaliper round pen.jpg --at 38 106 --export scad stl csv
+gridcaliper round pen.jpg --at 38 106 --export scad freecad stl csv
 ```
 
 Then, in OpenSCAD:
@@ -65,6 +65,8 @@ difference() {
   part(clearance = 0.2);   // the pen, 0.2 mm larger
 }
 ```
+
+Or in FreeCAD: open `pen.FCStd`, an editable document. Its table holds every diameter and the clearance, and the body follows. Subtract it from your part with *Part > Boolean > Cut*. If FreeCAD is not found on your computer, run `pen.FCMacro` in FreeCAD once to get the same document.
 
 Always open the picture written next to the results. The blue line must follow the object.
 

@@ -11,7 +11,7 @@ pytest -n auto --dist loadfile                # less than one minute; the tests 
 ruff check . && ruff format --check .
 ```
 
-- `src/gridcaliper/grid.py` finds the grid and fits the camera. `photo.py` reads the photo in mm. `caliper.py` and `round.py` measure. `export.py` and `report.py` write files. `cli.py` is the command line.
+- `src/gridcaliper/grid.py` finds the grid and fits the camera. `photo.py` reads the photo in mm. `caliper.py` and `round.py` measure. `export.py`, `freecad.py` and `report.py` write files. `cli.py` is the command line.
 - All lengths are in millimetres, on the paper, with x to the right and y down.
 - A change in the measuring code needs a test with a synthetic object of known size (`tests/synthetic.py`).
 - Do not write an accuracy figure that has not been measured. State in `docs/accuracy.md` what was checked and how.

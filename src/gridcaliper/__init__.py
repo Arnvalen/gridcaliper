@@ -6,5 +6,5 @@ from .caliper import caliper
 from .photo import Photo
 from .round import RoundProfile, combine, measure_round
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["Photo", "caliper", "measure_round", "combine", "RoundProfile", "__version__"]

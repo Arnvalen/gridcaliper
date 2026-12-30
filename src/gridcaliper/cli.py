@@ -15,6 +15,7 @@ from . import __version__
 from .caliper import caliper
 from .errors import MeasurementError
 from .export import write_csv, write_scad, write_stl
+from .freecad import run_freecad, write_freecad
 from .photo import Photo
 from .report import flat_view, round_report
 from .round import combine, measure_round
@@ -64,8 +65,8 @@ def _parser():
     turned.add_argument("--flip", action="store_true", help="count the distances from the thick end")
     turned.add_argument("--offset", type=float, default=0.0, help="move the origin outwards by this much, in mm")
     turned.add_argument("--rank", type=int, default=0, help="0 for the largest object, 1 for the next one...")
-    turned.add_argument("--export", nargs="+", choices=("csv", "scad", "stl"), default=[])
-    turned.add_argument("--clearance", type=float, default=0.0, help="added to the diameters of the STL, in mm")
+    turned.add_argument("--export", nargs="+", choices=("csv", "scad", "freecad", "stl"), default=[])
+    turned.add_argument("--clearance", type=float, default=0.0, help="added to the diameters, in mm (STL, FreeCAD)")
     return parser
 
 
@@ -120,14 +121,19 @@ def _round(args, base):
     round_report(profile, f"{base}_round.png", Path(base).name.replace("_", " "), marks)
     print(f"wrote {base}_round.png")
     for kind in args.export:
-        target = f"{base}.{kind}"
+        target = f"{base}.{'FCMacro' if kind == 'freecad' else kind}"
         if kind == "csv":
             write_csv(profile, target)
         elif kind == "scad":
             write_scad(profile, target)
+        elif kind == "freecad":
+            write_freecad(profile, target, args.clearance)
         else:
             write_stl(profile, target, args.clearance)
         print(f"wrote {target}")
+        if kind == "freecad":
+            document = run_freecad(target)
+            print(f"wrote {document}" if document else "FreeCAD not found here: open it and run the .FCMacro file")
 
 
 def main(argv=None):

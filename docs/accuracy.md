@@ -1,6 +1,6 @@
 # Accuracy
 
-What has been checked, and what has not. State of 30 December 2026, version 0.1.0.
+What has been checked, and what has not. State of 30 December 2026, version 0.2.0.
 
 ## Scale
 
