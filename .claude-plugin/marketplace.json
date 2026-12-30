@@ -1,0 +1,12 @@
+{
+  "name": "gridcaliper",
+  "description": "Measure objects from a photo taken on graph paper.",
+  "owner": { "name": "Arnvalen" },
+  "plugins": [
+    {
+      "name": "gridcaliper",
+      "source": "./",
+      "description": "Measure objects from a photo taken on graph paper: two-point caliper and diameter all along round objects, height corrected."
+    }
+  ]
+}
